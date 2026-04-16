@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Productos-Nuevo Producto</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+          rel="stylesheet"/>
+    <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+            rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#137fec",
+                        "background-light": "#fcfcfd",
+                        "sidebar-light": "#f6f7f8",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.375rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        "2xl": "1rem",
+                    },
+                },
+            },
+        };
+    </script>
+    <style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply font-display text-slate-900 bg-background-light;
+            }
+        }
+
+        .sidebar-item {
+            @apply flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-600 hover:bg-slate-200/50 hover:text-slate-900;
+        }
+
+        .sidebar-item.active {
+            @apply bg-white shadow-sm text-slate-900 border border-slate-200/50;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .segmented-control input:checked + label {
+            @apply bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white;
+        }
+
+        .category-fields {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen">
+<div class="flex h-screen">
+    <aside class="w-64 border-r border-slate-200 bg-sidebar-light flex flex-col shrink-0">
+        <div class="p-6">
+            <div class="flex items-center gap-2.5 mb-10">
+                <div class="h-8 w-8 rounded-lg bg-slate-900 flex items-center justify-center text-white">
+                    <span class="material-symbols-outlined text-xl">grid_view</span>
+                </div>
+                <span class="font-bold tracking-tight text-lg">Sistema Ventas</span>
+            </div>
+            <nav class="space-y-1">
+                <a class="sidebar-item" href="/clientes">
+                    <span class="material-symbols-outlined text-xl">group</span>
+                    Clientes
+                </a>
+                <a class="sidebar-item active" href="/Productos">
+                    <span class="material-symbols-outlined text-xl">package_2</span>
+                    Productos
+                </a>
+                <a class="sidebar-item" href="/Orden">
+                    <span class="material-symbols-outlined text-xl">shopping_bag</span>
+                    Pedidos
+                </a>
+                <a class="sidebar-item" href="#">
+                    <span class="material-symbols-outlined text-xl">settings</span>
+                    Settings
+                </a>
+            </nav>
+        </div>
+
+    </aside>
+    <main class="flex flex-1 flex-col items-center px-4 py-8 lg:py-16 overflow-y-auto">
+        <div class="w-full max-w-2xl">
+            <nav class="mb-6 flex items-center gap-2 text-sm font-medium">
+                <a class="text-slate-500 hover:text-primary" href="/Productos">Productos</a>
+                <span class="material-symbols-outlined text-xs text-slate-400">chevron_right</span>
+                <span class="text-slate-900 dark:text-slate-100">Nuevo Producto</span>
+            </nav>
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100 lg:text-4xl">Añadir
+                    Producto</h1>
+            </div>
+
+            <div class="border-y border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50 p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                    <div>
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500">Tipo de Producto</h3>
+                        <p class="text-xs text-slate-400">Seleccione el tipo de Producto</p>
+                    </div>
+                    <div class="segmented-control inline-flex bg-slate-200/60 dark:bg-slate-800 p-1 rounded-xl w-fit">
+                        <input class="hidden" id="type-manual" name="product_type" type="radio" value="manual"/>
+                        <label class="flex items-center gap-2 px-5 py-2 rounded-lg text-sm font-semibold text-slate-500 cursor-pointer transition-all"
+                               for="type-manual">
+                            <span class="material-symbols-outlined text-lg">edit_note</span>
+                            Manual
+                        </label>
+                        <input class="hidden" id="type-hardware" name="product_type" type="radio" value="hardware"/>
+                        <label class="flex items-center gap-2 px-5 py-2 rounded-lg text-sm font-semibold text-slate-500 cursor-pointer transition-all"
+                               for="type-hardware">
+                            <span class="material-symbols-outlined text-lg">memory</span>
+                            Hardware
+                        </label>
+                        <input checked="" class="hidden" id="type-software" name="product_type" type="radio"
+                               value="software"/>
+                        <label class="flex items-center gap-2 px-5 py-2 rounded-lg text-sm font-semibold text-slate-500 cursor-pointer transition-all"
+                               for="type-software">
+                            <span class="material-symbols-outlined text-lg">terminal</span>
+                            Software
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <form class="category-fields software-fields rounded-xl bg-white dark:bg-slate-900 shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden"
+                  th:action="@{/GuardarSoftware}"
+                  th:object="${software}" method="post">
+                <div class="p-8 space-y-6">
+                    <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+                        <div class="md:col-span-2 flex flex-col gap-2">
+                            <label class="text-sm font-semibold text-slate-700 dark:text-slate-300" for="product_name">Nombre
+                                del Producto</label>
+                            <input class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-3 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none"
+                                   id="Soft_name" placeholder="Nombre del Producto" th:field="*{nombre_Producto}"
+                                   type="text"/>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm font-semibold text-slate-700 dark:text-slate-300" for="retail_price">Precio</label>
+                            <div class="relative">
+                                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">₡</span>
+                                <input class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 pl-8 pr-4 py-3 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none"
+                                       id="SOFT_price" placeholder="0.00" step="0.01" th:field="*{precioPorMenor}"
+                                       type="number"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm font-semibold text-slate-700 dark:text-slate-300" for="description">Descripcion</label>
+                        <textarea
+                                class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-3 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none resize-none"
+                                id="SOFT_description" placeholder="Descripcion del producto..." rows="4"
+                                th:field="*{descripcion}"></textarea>
+                    </div>
+                </div>
+
+                <div class="p-8">
+                    <div class="space-y-6">
+                        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                            <div class="flex flex-col gap-2">
+                                <label class="text-sm font-semibold text-slate-700 dark:text-slate-300" for="version">Licencia de Software</label>
+                                <input class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-3 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none"
+                                       id="version" placeholder="Licencia de Software" type="text" th:field="*{licencia}"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-end gap-6 pt-10 mt-2">
+                        <button class="text-sm font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition-colors"
+                                type="button">
+                            Cancelar
+                        </button>
+                        <button class="rounded-lg bg-slate-900 dark:bg-primary px-10 py-3 text-sm font-bold text-white shadow-lg shadow-slate-900/10 dark:shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all"
+                                type="submit">
+                            Añadir Producto
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+
+            <form class="category-fields hardware-fields rounded-xl bg-white dark:bg-slate-900 shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden"
+                  th:action="@{/GuardarHardware}"
+                  th:object="${hardware}" method="post">
+                <div class="p-8 space-y-6">
+                    <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+                        <div class="md:col-span-2 flex flex-col gap-2">
+                            <label class="text-sm font-semibold text-slate-700 dark:text-slate-300" for="product_name">Nombre
+                                del Producto</label>
+                            <input class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-3 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none"
+                                   id="product_name" placeholder="Nombre del Producto" th:field="*{nombre_Producto}"
+                                   type="text"/>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm font-semibold text-slate-700 dark:text-slate-300" for="retail_price">Precio</label>
+                            <div class="relative">
+                                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">₡</span>
+                                <input class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 pl-8 pr-4 py-3 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none"
+                                       id="retail_price" placeholder="0.00" step="0.01" th:field="*{precioPorMenor}"
+                                       type="number"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm font-semibold text-slate-700 dark:text-slate-300" for="description">Descripcion</label>
+                        <textarea
+                                class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-3 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none resize-none"
+                                id="description" placeholder="Descripcion del producto..." rows="4"
+                                th:field="*{descripcion}"></textarea>
+                    </div>
+                </div>
+
+                <div class="p-8">
+                    <div class="space-y-6">
+                        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+
+                            <div class="flex flex-col gap-2">
+                                <label class="text-sm font-semibold text-slate-700 dark:text-slate-300" for="qty_hw">Tiempo de Garantía</label>
+                                <input class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-3 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none"
+                                       id="qty_hw" placeholder="0" type="number" th:field="*{periodoGarantia}"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-end gap-6 pt-10 mt-2">
+                        <button class="text-sm font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition-colors"
+                                type="button">
+                            Cancelar
+                        </button>
+                        <button class="rounded-lg bg-slate-900 dark:bg-primary px-10 py-3 text-sm font-bold text-white shadow-lg shadow-slate-900/10 dark:shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all"
+                                type="submit">
+                            Añadir Producto
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+
+            <form class="rounded-xl bg-white dark:bg-slate-900 shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden category-fields manual-fields"
+                  method="post" th:action="@{/GuardarManual}"
+                  th:object="${manual}">
+                <div class="p-8 space-y-6">
+                    <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+                        <div class="md:col-span-2 flex flex-col gap-2">
+                            <label class="text-sm font-semibold text-slate-700 dark:text-slate-300" for="manual_name">Nombre
+                                del Producto</label>
+                            <input class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-3 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none"
+                                   id="manual_name" placeholder="Nombre del Producto" th:field="*{nombre_Producto}"
+                                   type="text"/>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm font-semibold text-slate-700 dark:text-slate-300"
+                                   for="retail_priceManual">Precio</label>
+                            <div class="relative">
+                                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">₡</span>
+                                <input class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 pl-8 pr-4 py-3 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none"
+                                       id="retail_priceManual" placeholder="0.00" step="0.01"
+                                       th:field="*{precioPorMenor}"
+                                       type="number"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm font-semibold text-slate-700 dark:text-slate-300"
+                               for="description_Manual">Descripcion</label>
+                        <textarea
+                                class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-3 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none resize-none"
+                                id="description_Manual" placeholder="Descripcion del producto..." rows="4"
+                                th:field="*{descripcion}"></textarea>
+                    </div>
+                </div>
+                <div class="border-y border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50 p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                        <div class="p-8">
+                            <div class="space-y-6">
+                                <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                                    <div class="flex flex-col gap-2">
+                                        <label class="text-sm font-semibold text-slate-700 dark:text-slate-300"
+                                               for="NombreAutor">Nombre Del Autor</label>
+                                        <input class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-3 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none"
+                                               id="NombreAutor" placeholder="Nombre del Autor" th:field="*{autor}"
+                                               type="text"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-end gap-6 pt-10 mt-2">
+                                <button class="text-sm font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition-colors"
+                                        type="button">
+                                    Cancelar
+                                </button>
+                                <button class="rounded-lg bg-slate-900 dark:bg-primary px-10 py-3 text-sm font-bold text-white shadow-lg shadow-slate-900/10 dark:shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all"
+                                        type="submit">
+                                    Añadir Producto
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const typeRadios = document.querySelectorAll('input[name="product_type"]');
+        const manualFields = document.querySelector('.manual-fields');
+        const hardwareFields = document.querySelector('.hardware-fields');
+        const softwareFields = document.querySelector('.software-fields');
+        const updateFields = () => {
+            const selected = document.querySelector('input[name="product_type"]:checked').value;
+            manualFields.style.display = selected === 'manual' ? 'block' : 'none';
+            hardwareFields.style.display = selected === 'hardware' ? 'block' : 'none';
+            softwareFields.style.display = selected === 'software' ? 'block' : 'none';
+        };
+        typeRadios.forEach(radio => radio.addEventListener('change', updateFields));
+        // Initial setup
+        updateFields();
+    });
+</script>
+</body>
+</html>

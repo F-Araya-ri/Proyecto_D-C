@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Clientes-Nuevo Cliente</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+          rel="stylesheet"/>
+    <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+            rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#137fec",
+                        "background-light": "#fcfcfd",
+                        "sidebar-light": "#f6f7f8",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.375rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        "2xl": "1rem",
+                    },
+                },
+            },
+        };
+    </script>
+    <style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply font-display text-slate-900 bg-background-light;
+            }
+        }
+
+        .sidebar-item {
+            @apply flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-600 hover:bg-slate-200/50 hover:text-slate-900;
+        }
+
+        .sidebar-item.active {
+            @apply bg-white shadow-sm text-slate-900 border border-slate-200/50;
+        }
+
+        .table-row {
+            @apply border-b border-slate-100 hover:bg-slate-50/50 transition-colors;
+        }
+
+        #type-individual:checked ~ .campaign-only {
+            display: none;
+        }
+
+        #type-campaign:checked ~ .individual-only {
+            display: none;
+        }
+
+        #type-individual:checked ~ .form-fields #label-name:after {
+            content: "Full Name";
+        }
+
+        #type-campaign:checked ~ .form-fields #label-name:after {
+            content: "Campaign Name";
+        }
+
+        #modal-toggle:checked ~ #new-client-modal {
+            display: flex;
+        }
+
+        #modal-toggle:checked {
+            overflow: hidden;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .form-input-focus:focus {
+            border-color: #137fec;
+            ring-color: rgba(19, 127, 236, 0.1);
+        }#individual:checked ~ .campaign-fields { display: none; }
+        #individual:checked ~ .individual-fields { display: block; }
+        #campaign:checked ~ .individual-fields { display: none; }
+        #campaign:checked ~ .campaign-fields { display: block; }.type-toggle-label {
+                                                                    @apply flex flex-1 items-center justify-center gap-2 rounded-lg py-3 px-4 text-sm font-medium transition-all cursor-pointer border border-transparent;
+                                                                }
+        input[name="client_type"]:checked + .type-toggle-label {
+            @apply bg-white dark:bg-slate-700 text-primary border-slate-200 dark:border-slate-600 shadow-sm;
+        }
+        input[name="client_type"]:not(:checked) + .type-toggle-label {
+            @apply text-slate-500 hover:text-slate-700 dark:hover:text-slate-300;
+        }
+
+        #individual:checked ~ .space-y-6 #individual-only-fields {
+            display: block !important;
+        }
+        #individual:checked ~ .space-y-6 #campaign-only-fields {
+            display: none !important;
+        }
+        #campaign:checked ~ .space-y-6 #individual-only-fields {
+            display: none !important;
+        }
+        #campaign:checked ~ .space-y-6 #campaign-only-fields {
+            display: block !important;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen">
+<div class="flex h-screen">
+    <aside class="w-64 border-r border-slate-200 bg-sidebar-light flex flex-col shrink-0">
+        <div class="p-6">
+            <div class="flex items-center gap-2.5 mb-10">
+                <div class="h-8 w-8 rounded-lg bg-slate-900 flex items-center justify-center text-white">
+                    <span class="material-symbols-outlined text-xl">grid_view</span>
+                </div>
+                <span class="font-bold tracking-tight text-lg">Sistema Ventas</span>
+            </div>
+            <nav class="space-y-1">
+                <a class="sidebar-item active" href="/clientes">
+                    <span class="material-symbols-outlined text-xl">group</span>
+                    Clientes
+                </a>
+                <a class="sidebar-item" href="/Productos">
+                    <span class="material-symbols-outlined text-xl">package_2</span>
+                    Productos
+                </a>
+                <a class="sidebar-item" href="/Orden">
+                    <span class="material-symbols-outlined text-xl">shopping_bag</span>
+                    Pedidos
+                </a>
+                <a class="sidebar-item" href="#">
+                    <span class="material-symbols-outlined text-xl">settings</span>
+                    Settings
+                </a>
+            </nav>
+        </div>
+
+    </aside>
+    <main class="flex flex-1 flex-col items-center px-4 py-8 lg:py-16 overflow-y-auto">
+        <div class="w-full max-w-2xl">
+            <nav class="mb-3 flex items-center gap-2 text-sm font-medium">
+                <a class="text-slate-500 hover:text-primary transition-colors" href="/clientes">Clientes</a>
+                <span class="material-symbols-outlined text-xs text-slate-400">chevron_right</span>
+                <span class="text-slate-900 dark:text-slate-100">Nuevo Cliente</span>
+            </nav>
+            <div class="mb-5">
+                <h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100 lg:text-4xl">Añadir un nuevo Cliente</h1>
+                <p class="text-slate-500 dark:text-slate-400">Seleccione un tipo de Cliente.</p>
+            </div>
+            <div class="flex flex-col gap-3">
+                <div class="flex p-1 bg-slate-100 dark:bg-slate-800 rounded-xl relative">
+                    <input checked="" class="hidden peer/individual" id="individual" name="client_type" type="radio" value="individual"/>
+                    <label class="type-toggle-label peer-checked/individual:bg-white dark:peer-checked/individual:bg-slate-700 peer-checked/individual:text-primary peer-checked/individual:shadow-sm" for="individual">
+                        <span class="material-symbols-outlined text-lg">person</span>
+                        Cliente
+                    </label>
+                    <input class="hidden peer/campaign" id="campaign" name="client_type" type="radio" value="campaign"/>
+                    <label class="type-toggle-label peer-checked/campaign:bg-white dark:peer-checked/campaign:bg-slate-700 peer-checked/campaign:text-primary peer-checked/campaign:shadow-sm" for="campaign">
+                        <span class="material-symbols-outlined text-lg">campaign</span>
+                        Empresa
+                    </label>
+                </div>
+            </div>
+            <form th:action="@{/guardarindividuo}" th:object="${individuo}" method="post" class="space-y-8 rounded-xl bg-white dark:bg-slate-900 p-8 shadow-sm border border-slate-200 dark:border-slate-800" id="individual-only-fields">
+
+                <div class="space-y-6">
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm font-semibold text-slate-700 dark:text-slate-300" for="client_name">
+                            <span >Nombre Completo</span>
+                        </label>
+                        <div class="relative">
+                            <input class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-3 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none" id="client_name" placeholder="Escriba el Nombre aqui..." th:field="*{nombre}" type="text"/>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Telefono</label>
+                            <input class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-3 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none" id="phone" placeholder="Tel:555-3333" th:field="*{telefono}" type="tel"/>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm font-semibold text-slate-700 dark:text-slate-300" for="direccion">Direccion</label>
+                            <input class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-3 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none" id="direccion" placeholder="Avenida Siempreviva 742" type="text" th:field="*{direccion}"/>
+                        </div>
+                        <div class="md:contents">
+                            <div class="flex flex-col gap-2">
+                                <label class="text-sm font-semibold text-slate-700 dark:text-slate-300" >Numero de Licencia</label>
+                                <input class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-3 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none" id="licnum" name="numeroLic" placeholder="464773738..." type="tel" th:field="*{numeroLic}"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-end gap-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+                    <button class="text-sm font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition-colors" type="button">
+                        Cancel
+                    </button>
+                    <button class="rounded-lg bg-slate-900 dark:bg-primary px-8 py-3 text-sm font-bold text-white shadow-lg shadow-slate-900/10 dark:shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all" type="submit">
+                        Agregar Cliente
+                    </button>
+                </div>
+            </form>
+
+            <form th:action="@{/guardarcompania}" th:object="${compania}" method="post" class="space-y-8 rounded-xl bg-white dark:bg-slate-900 p-8 shadow-sm border border-slate-200 dark:border-slate-800" id="campaign-only-fields">
+
+                <div class="space-y-6">
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm font-semibold text-slate-700 dark:text-slate-300" for="client_name">
+                            <span >Nombre de la Empresa</span>
+                        </label>
+                        <div class="relative">
+                            <input class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-3 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none" id="Emp_name" placeholder="Escriba el Nombre aqui..." th:field="*{nombre}" type="text"/>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Telefono</label>
+                            <input class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-3 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none" id="phone-emp" placeholder="Tel:555-3333" th:field="*{telefono}" type="tel"/>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm font-semibold text-slate-700 dark:text-slate-300" for="direccion">Direccion</label>
+                            <input class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-3 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none" id="direccion_emp" placeholder="Avenida Siempreviva 742" type="text" th:field="*{direccion}"/>
+                        </div>
+                        <div class="md:contents space-y-6 md:space-y-0">
+                            <div class="flex flex-col gap-2">
+                                <label class="text-sm font-semibold text-slate-700 dark:text-slate-300" >Descuanto para Empresa</label>
+                                <input class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-3 text-slate-900 dark:text-slate-100 focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none" id="desc_empr" name="descuento" type="number" th:field="*{descuento}"/>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label class="text-sm font-semibold text-slate-700 dark:text-slate-300" >Contacto Empresa</label>
+                                <input class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-3 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none" id="empresa_email" name="contactoEmpresa" placeholder="empresa@agency.com" type="email" th:field="*{contacto}"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-end gap-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+                    <button class="text-sm font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition-colors" type="button">
+                        Cancel
+                    </button>
+                    <button class="rounded-lg bg-slate-900 dark:bg-primary px-8 py-3 text-sm font-bold text-white shadow-lg shadow-slate-900/10 dark:shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all" type="submit">
+                        Agregar Cliente
+                    </button>
+                </div>
+            </form>
+            
+        </div>
+    </main>
+</div>
+<script>
+    const individualRadio = document.getElementById('individual');
+    const campaignRadio = document.getElementById('campaign');
+    const individualFields = document.getElementById('individual-only-fields');
+    const campaignFields = document.getElementById('campaign-only-fields');
+    
+    function updateFields() {
+        if (individualRadio.checked) {
+            // Mostrar campos de individuo, ocultar de empresa
+            individualFields.style.display = 'block';
+            campaignFields.style.display = 'none';
+            labelIndividual.style.display = 'inline';
+            labelCampaign.style.display = 'none';
+        } else {
+
+            individualFields.style.display = 'none';
+            campaignFields.style.display = 'block';
+            labelIndividual.style.display = 'none';
+            labelCampaign.style.display = 'inline';
+        }
+    }
+    
+    individualRadio.addEventListener('change', updateFields);
+    campaignRadio.addEventListener('change', updateFields);
+    
+    // Initial call
+    updateFields();
+</script>
+</body>
+
+</html>

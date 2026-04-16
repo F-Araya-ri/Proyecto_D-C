@@ -1,0 +1,37 @@
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+    <session-factory>
+
+        <property name="hibernate.connection.driver_class">
+            com.mysql.cj.jdbc.Driver
+        </property>
+
+        <property name="hibernate.connection.url">
+            jdbc:mysql://127.0.0.1:3306/prueba
+        </property>
+
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password">Hmhxpv8181</property>
+
+        <property name="hibernate.dialect">
+            org.hibernate.dialect.MySQLDialect
+        </property>
+
+        <property name="hibernate.hbm2ddl.auto">update</property>
+        <property name="hibernate.show_sql">true</property>
+
+        <mapping class="main.proyecto_dyc.Model.Cliente"/>
+        <mapping class="main.proyecto_dyc.Model.Individuo"/>
+        <mapping class="main.proyecto_dyc.Model.Compania"/>
+        <mapping class="main.proyecto_dyc.Model.Orden"/>
+        <mapping class="main.proyecto_dyc.Model.ItemOrden"/>
+        <mapping class="main.proyecto_dyc.Model.Producto"/>
+        <mapping class="main.proyecto_dyc.Model.Hardware"/>
+        <mapping class="main.proyecto_dyc.Model.Software"/>
+        <mapping class="main.proyecto_dyc.Model.Manual"/>
+
+    </session-factory>
+</hibernate-configuration>

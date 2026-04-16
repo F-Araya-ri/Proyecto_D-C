@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Nueva Orden</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#137fec",
+                        "background-light": "#fcfcfd",
+                        "sidebar-light": "#f6f7f8",
+                    },
+                    fontFamily: { display: ["Inter", "sans-serif"] },
+                    borderRadius: { DEFAULT: "0.375rem", lg: "0.5rem", xl: "0.75rem", "2xl": "1rem" },
+                },
+            },
+        };
+    </script>
+    <style type="text/tailwindcss">
+        @layer base { body { @apply font-display text-slate-900 bg-background-light; } }
+        .sidebar-item { @apply flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-600 hover:bg-slate-200/50 hover:text-slate-900; }
+        .sidebar-item.active { @apply bg-white shadow-sm text-slate-900 border border-slate-200/50; }
+        .form-input { @apply w-full px-4 py-2.5 bg-white border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-slate-200 focus:border-slate-400 transition-all outline-none; }
+        .btn-secondary { @apply px-6 py-2.5 rounded-lg text-sm font-semibold border border-slate-200 text-slate-600 hover:bg-slate-50 transition-all active:scale-95; }
+        .btn-primary { @apply px-6 py-2.5 rounded-lg text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 transition-all shadow-sm active:scale-95; }
+    </style>
+</head>
+<body class="min-h-screen">
+<div class="flex h-screen overflow-hidden">
+    <!-- Sidebar -->
+    <aside class="w-64 border-r border-slate-200 bg-sidebar-light flex flex-col shrink-0">
+        <div class="p-6">
+            <div class="flex items-center gap-2.5 mb-10">
+                <div class="h-8 w-8 rounded-lg bg-slate-900 flex items-center justify-center text-white">
+                    <span class="material-symbols-outlined text-xl">grid_view</span>
+                </div>
+                <span class="font-bold tracking-tight text-lg">Sistema Ventas</span>
+            </div>
+            <nav class="space-y-1">
+                <a class="sidebar-item" href="/clientes"><span class="material-symbols-outlined text-xl">group</span>Clientes</a>
+                <a class="sidebar-item" href="/Productos"><span class="material-symbols-outlined text-xl">package_2</span>Productos</a>
+                <a class="sidebar-item active" href="/Orden"><span class="material-symbols-outlined text-xl">shopping_bag</span>Pedidos</a>
+                <a class="sidebar-item" href="#"><span class="material-symbols-outlined text-xl">settings</span>Settings</a>
+            </nav>
+        </div>
+    </aside>
+
+    <main class="flex-1 overflow-y-auto bg-white">
+        <header class="sticky top-0 z-10 bg-white/80 backdrop-blur-md border-b border-slate-100 px-12 py-6">
+            <nav class="flex items-center gap-2 text-xs font-medium text-slate-400 mb-2 uppercase tracking-wider">
+                <a class="hover:text-slate-600" href="/Orden">Ordenes</a>
+                <span class="material-symbols-outlined text-xs text-slate-300">chevron_right</span>
+                <span class="text-slate-900">Nueva Orden</span>
+            </nav>
+            <h1 class="text-3xl font-bold tracking-tight text-slate-900">Nueva Orden</h1>
+        </header>
+
+        <!--
+            FORM: envía al controller /guardarOrden
+            Los campos hidden se llenan con JS antes de submit
+        -->
+        <form id="ordenForm" th:action="@{/guardarOrden}" method="post">
+            <!-- Campos ocultos que JS llenará con los datos del carrito -->
+            <input type="hidden" id="clienteIdHidden" name="clienteId" value=""/>
+            <div id="itemsContainer"></div>
+
+            <div class="max-w-6xl mx-auto px-12 py-10">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                    <div class="lg:col-span-2 space-y-10">
+
+                        <!-- SECCIÓN CLIENTE -->
+                        <section class="space-y-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="h-6 w-1 bg-slate-900 rounded-full"></span>
+                                <h2 class="text-sm font-bold uppercase tracking-widest text-slate-500">Información del Cliente</h2>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 mb-1.5 ml-1">Seleccione un Cliente</label>
+                                <select id="selectCliente" class="form-input appearance-none bg-slate-50/50">
+                                    <option value="">-- Selecciona un cliente --</option>
+                                    <option th:each="c : ${Clientes}"
+                                            th:value="${c.id}"
+                                            th:text="${c.nombre}">
+                                    </option>
+                                </select>
+                            </div>
+                        </section>
+
+                        <!-- SECCIÓN PRODUCTOS -->
+                        <section class="space-y-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="h-6 w-1 bg-slate-900 rounded-full"></span>
+                                <h2 class="text-sm font-bold uppercase tracking-widest text-slate-500">Agregar Productos</h2>
+                            </div>
+                            <div class="flex gap-4 items-end">
+                                <div class="flex-1">
+                                    <label class="block text-xs font-semibold text-slate-500 mb-1.5 ml-1">Seleccione un Producto</label>
+                                    <!--
+                                        data-precio y data-nombre se leen con JS al hacer click en Add
+                                    -->
+                                    <select id="selectProducto" class="form-input appearance-none bg-slate-50/50">
+                                        <option value="">-- Buscar producto --</option>
+                                        <option th:each="p : ${Producto}"
+                                                th:value="${p.id_Producto}"
+                                                th:data-nombre="${p.nombre_Producto}"
+                                                th:data-precio="${p.precioPorMenor}"
+                                                th:data-descripcion="${p.descripcion}"
+                                                th:text="${p.nombre_Producto}">
+                                        </option>
+                                    </select>
+                                </div>
+                                <button type="button" id="btnAgregar" class="btn-primary flex items-center gap-2 px-8 whitespace-nowrap">
+                                    <span class="material-symbols-outlined text-sm">add</span>
+                                    Agregar
+                                </button>
+                            </div>
+                        </section>
+
+                        <!-- TABLA DEL CARRITO -->
+                        <section class="space-y-4">
+                            <div class="overflow-hidden border border-slate-100 rounded-xl">
+                                <table class="w-full text-left">
+                                    <thead>
+                                    <tr class="bg-slate-50/50 border-b border-slate-100">
+                                        <th class="py-4 px-6 text-xs font-semibold text-slate-400 uppercase tracking-wider">Producto</th>
+                                        <th class="py-4 px-4 text-xs font-semibold text-slate-400 uppercase tracking-wider w-24">Cantidad</th>
+                                        <th class="py-4 px-4 text-xs font-semibold text-slate-400 uppercase tracking-wider">Precio Unit.</th>
+                                        <th class="py-4 px-6 text-xs font-semibold text-slate-400 uppercase tracking-wider text-right">Total</th>
+                                        <th class="py-4 px-4 w-12"></th>
+                                    </tr>
+                                    </thead>
+                                    <tbody id="carritoBody" class="divide-y divide-slate-50">
+                                    <tr id="filaVacia">
+                                        <td colspan="5" class="py-10 text-center text-sm text-slate-400">
+                                            No hay productos agregados aún.
+                                        </td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- RESUMEN -->
+                    <div class="lg:col-span-1">
+                        <div class="sticky top-28 bg-slate-50/50 border border-slate-100 rounded-2xl p-8 space-y-6">
+                            <h2 class="text-sm font-bold uppercase tracking-widest text-slate-500 mb-6">Resumen</h2>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-slate-500">Subtotal</span>
+                                    <span id="subtotal" class="text-sm font-medium text-slate-900">₡0</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-slate-500">Impuesto (13%)</span>
+                                    <span id="tax" class="text-sm font-medium text-slate-900">₡0</span>
+                                </div>
+                                <div class="h-px bg-slate-200 my-2"></div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-base font-bold text-slate-900">Total</span>
+                                    <span id="grandTotal" class="text-xl font-bold text-slate-900">₡0</span>
+                                </div>
+                            </div>
+                            <div class="pt-6 space-y-3">
+                                <button type="button" onclick="generarOrden()" class="w-full btn-primary py-4 shadow-lg shadow-slate-900/5">
+                                    Generar Orden
+                                </button>
+                                <a href="/Orden" class="w-full btn-secondary bg-white block text-center py-2.5">Cancelar</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </main>
+</div>
+
+<script>
+    let carrito = [];
+
+    document.getElementById('btnAgregar').addEventListener('click', () => {
+        const select = document.getElementById('selectProducto');
+        const option = select.options[select.selectedIndex];
+
+        if (!option.value) {
+            alert('Por favor selecciona un producto.');
+            return;
+        }
+
+        const id = parseInt(option.value);
+        const nombre = option.dataset.nombre;
+        const precio = parseInt(option.dataset.precio);
+        const descripcion = option.dataset.descripcion;
+
+        // Si ya está en el carrito, suma 1 a la cantidad
+        const existente = carrito.find(item => item.id === id);
+        if (existente) {
+            existente.cantidad++;
+        } else {
+            carrito.push({ id, nombre, precio, descripcion, cantidad: 1 });
+        }
+
+        renderCarrito();
+    });
+
+
+    function renderCarrito() {
+        const tbody = document.getElementById('carritoBody');
+        const filaVacia = document.getElementById('filaVacia');
+
+        if (carrito.length === 0) {
+            tbody.innerHTML = `
+                <tr id="filaVacia">
+                    <td colspan="5" class="py-10 text-center text-sm text-slate-400">
+                        No hay productos agregados aún.
+                    </td>
+                </tr>`;
+            actualizarResumen();
+            return;
+        }
+
+        tbody.innerHTML = carrito.map((item, index) => `
+            <tr class="border-b border-slate-50 hover:bg-slate-50/50 transition-colors">
+                <td class="py-5 px-6">
+                    <div class="flex flex-col">
+                        <span class="text-sm font-medium text-slate-900">${item.nombre}</span>
+                        <span class="text-[11px] text-slate-400 uppercase font-bold tracking-tight">${item.descripcion}</span>
+                    </div>
+                </td>
+                <td class="py-5 px-4">
+                    <input class="w-16 px-2 py-1 border border-slate-200 rounded text-sm text-center"
+                           type="number" value="${item.cantidad}" min="1"
+                           onchange="cambiarCantidad(${index}, this.value)" />
+                </td>
+                <td class="py-5 px-4 text-sm text-slate-600">$${item.precio.toFixed(2)}</td>
+                <td class="py-5 px-6 text-sm font-medium text-slate-900 text-right">$${(item.precio * item.cantidad).toFixed(2)}</td>
+                <td class="py-5 px-4">
+                    <button type="button" onclick="eliminar(${index})" class="text-slate-300 hover:text-red-500 transition-colors">
+                        <span class="material-symbols-outlined text-lg">delete</span>
+                    </button>
+                </td>
+            </tr>
+        `).join('');
+
+        actualizarResumen();
+    }
+
+    function cambiarCantidad(index, valor) {
+        const cantidad = parseInt(valor);
+        if (cantidad > 0) {
+            carrito[index].cantidad = cantidad;
+        }
+        renderCarrito();
+    }
+
+    function eliminar(index) {
+        carrito.splice(index, 1);
+        renderCarrito();
+    }
+
+    function actualizarResumen() {
+        const subtotal = carrito.reduce((acc, item) => acc + item.precio * item.cantidad, 0);
+        const tax = subtotal * 0.13; // IVA Costa Rica 13%
+        const total = subtotal + tax;
+
+        document.getElementById('subtotal').textContent = `$${subtotal.toFixed(2)}`;
+        document.getElementById('tax').textContent = `$${tax.toFixed(2)}`;
+        document.getElementById('grandTotal').textContent = `$${total.toFixed(2)}`;
+    }
+
+    // Validar y preparar el form antes de enviarlo al controller
+    function generarOrden() {
+        const clienteId = document.getElementById('selectCliente').value;
+
+        if (!clienteId) {
+            alert('Por favor selecciona un cliente.');
+            return;
+        }
+        if (carrito.length === 0) {
+            alert('Agrega al menos un producto al carrito.');
+            return;
+        }
+
+        // Llenar el campo oculto del cliente
+        document.getElementById('clienteIdHidden').value = clienteId;
+
+        // Generar los inputs ocultos para cada item del carrito
+        const container = document.getElementById('itemsContainer');
+        container.innerHTML = '';
+        carrito.forEach(item => {
+            const inputId = document.createElement('input');
+            inputId.type = 'hidden';
+            inputId.name = 'productoIds[]';
+            inputId.value = item.id;
+
+            const inputCantidad = document.createElement('input');
+            inputCantidad.type = 'hidden';
+            inputCantidad.name = 'cantidades[]';
+            inputCantidad.value = item.cantidad;
+
+            container.appendChild(inputId);
+            container.appendChild(inputCantidad);
+        });
+
+
+        document.getElementById('ordenForm').submit();
+    }
+</script>
+</body>
+</html>
